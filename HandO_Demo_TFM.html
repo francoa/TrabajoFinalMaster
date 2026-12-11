@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HandO · Demo del producto</title>
+<style>
+:root{--color-fg:#1d2b26;--color-fg-muted:#5f6b66;--color-bg:#f6f5f0;--color-panel:#ffffff;--color-border-line:#dde3df;--color-ok:#2e7d5b;--color-warn:#b8860b;--color-bad:#b3412e;
+--c0:#2e7d5b;--c1:#c9a227;--c2:#14302a;--hd-chart-muted:#b9c7c0;--hd-chart-grid:#e6ebe8;--hd-chart-axis:#c7d0cb;--hd-chart-reference:#8a9690;--hd-text-secondary:#5f6b66;
+--hd-surface-popover:#ffffff;--hd-border:#dde3df;--hd-shadow-popover:0 4px 14px rgba(20,48,42,.14);
+--font-sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--font-serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+--hd-font-size-caption:12.5px;--hd-font-size-body:14px;--hd-font-size-heading:16px;--hd-font-size-title:34px;--hd-font-weight-medium:600;
+--hd-gap-xs:4px;--hd-gap-sm:8px;--hd-gap-md:14px;--hd-gap-lg:20px;--hd-gap-xl:32px;--hd-pad-sm:8px;--hd-pad-md:12px;--hd-pad-lg:20px;--hd-radius:10px}
+@media (prefers-color-scheme: dark){:root{--color-fg:#e8eeea;--color-fg-muted:#a3b0aa;--color-bg:#111816;--color-panel:#18221f;--color-border-line:#2b3833;--color-ok:#6fc49a;--color-bad:#e48a76;
+--c0:#5fb88c;--c1:#d9b44a;--c2:#cfe6da;--hd-chart-muted:#3d4d47;--hd-chart-grid:#25312d;--hd-chart-axis:#3a4843;--hd-chart-reference:#7d8a85;--hd-text-secondary:#a3b0aa;--hd-surface-popover:#1f2b27;--hd-border:#2f3d38;--hd-shadow-popover:0 4px 14px rgba(0,0,0,.4);color-scheme:dark}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-sans);font-size:14px}
+.hd-wrap{max-width:1180px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.hd-foot-brand{margin-top:8px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+<style>
+.hd { display: flex; flex-direction: column; gap: 28px; }
+.hd-kicker { font-size: 13px; letter-spacing: .02em; color: var(--color-fg-muted); font-weight: var(--hd-font-weight-medium); }
+.hd-title { font-family: var(--font-serif); font-weight: 400; font-size: var(--hd-font-size-title); margin: 0; line-height: 1.15; }
+.hd-head { display: flex; flex-direction: column; gap: var(--hd-gap-sm); }
+.hd-part { display: flex; flex-direction: column; gap: var(--hd-gap-lg); }
+.hd-part-head { display: flex; flex-direction: column; gap: 4px; }
+.hd-h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; margin: 0; line-height: 1.2; }
+.hd-sub { margin: 0; font-size: var(--hd-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.hd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--hd-radius); padding: var(--hd-pad-lg); display: flex; flex-direction: column; gap: var(--hd-gap-sm); min-width: 0; }
+.hd-note { margin: 0; font-size: var(--hd-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+.hd-video { width: 100%; border-radius: var(--hd-radius); background: #0b1230; display: block; aspect-ratio: 16 / 9; }
+.hd-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+.hd-chapter { appearance: none; font: inherit; text-align: left; display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.hd-chapter:hover { border-color: var(--c0); }
+.hd-chapter[aria-current="true"] { border-color: var(--c0); background: color-mix(in srgb, var(--c0) 10%, var(--color-panel)); }
+.hd-chapter .t { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); font-size: 12px; min-width: 34px; }
+.hd-chapter .r { font-size: 11px; color: var(--c0); font-weight: 700; display: block; letter-spacing: .03em; }
+.hd-home{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--color-fg-muted);text-decoration:none;padding:6px 12px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel);align-self:flex-start}
+.hd-home:hover,.hd-home:focus-visible{color:var(--color-fg);border-color:var(--c0);outline:none}
+</style>
+</head>
+<body>
+<div class="hd-wrap">
+<div class="hd" lang="es">
+  <a class="hd-home" href="index.html">← Inicio</a>
+  <header class="hd-head">
+    <div class="hd-kicker">HandO</div>
+    <h1 class="hd-title">Así se verá HandO completo</h1>
+  </header>
+  <section class="hd-part" id="demo">
+    <div class="hd-part-head">
+      <h2 class="hd-h2">Visión de producto</h2>
+      <p class="hd-sub">El prototipo cubre el MVP y las pantallas del producto completo ya están conceptualizadas: recepción, pisos y mantenimiento, jefe de recepción, dirección y cadenas. Habrá cambios con los pilotos, pero el producto está pensado de principio a fin.</p>
+    </div>
+    <div class="hd-card">
+      <video class="hd-video" id="hd-video" controls preload="metadata" playsinline src="HandO_Demo.mp4" poster="HandO_Demo_poster.jpg"></video>
+      <p class="hd-note">2 min 38 s · datos de ejemplo. Pulsa una pantalla para ir directamente a ella.</p>
+    </div>
+    <div class="hd-chapters"><button class="hd-chapter" data-t="0"><span class="t">0:00</span><span><span class="r">INICIO</span>El problema: el relevo vive en silos</span></button><button class="hd-chapter" data-t="22.0"><span class="t">0:22</span><span><span class="r">RECEPCIÓN</span>Libro de turno con responsable y plazo</span></button><button class="hd-chapter" data-t="30.0"><span class="t">0:30</span><span><span class="r">RECEPCIÓN</span>Aviso antes de que venza el plazo</span></button><button class="hd-chapter" data-t="34.8"><span class="t">0:34</span><span><span class="r">RECEPCIÓN</span>Reasignar a otra persona o turno</span></button><button class="hd-chapter" data-t="48.3"><span class="t">0:48</span><span><span class="r">RELEVO</span>Nota de salida y lectura confirmada</span></button><button class="hd-chapter" data-t="58.6"><span class="t">0:58</span><span><span class="r">PMS</span>Notas de la reserva convertidas en tareas</span></button><button class="hd-chapter" data-t="69.6"><span class="t">1:09</span><span><span class="r">RECEPCIÓN</span>Checklists de apertura y cierre</span></button><button class="hd-chapter" data-t="78.3"><span class="t">1:18</span><span><span class="r">RECEPCIÓN</span>Objetos perdidos</span></button><button class="hd-chapter" data-t="86.4"><span class="t">1:26</span><span><span class="r">ASISTENTE IA</span>Procedimientos validados con su fuente</span></button><button class="hd-chapter" data-t="95.2"><span class="t">1:35</span><span><span class="r">ASISTENTE IA</span>Traducción del huésped y tarea creada</span></button><button class="hd-chapter" data-t="105.7"><span class="t">1:45</span><span><span class="r">PISOS Y MANTENIMIENTO</span>App móvil con las tareas del turno</span></button><button class="hd-chapter" data-t="114.8"><span class="t">1:54</span><span><span class="r">JEFE DE RECEPCIÓN</span>Escalado al móvil y decisión en un toque</span></button><button class="hd-chapter" data-t="130.3"><span class="t">2:10</span><span><span class="r">DIRECCIÓN</span>Panel de valor en euros</span></button><button class="hd-chapter" data-t="135.6"><span class="t">2:15</span><span><span class="r">DIRECCIÓN</span>Informe mensual automático</span></button><button class="hd-chapter" data-t="144.3"><span class="t">2:24</span><span><span class="r">CADENAS</span>Comparativa entre hoteles del grupo</span></button></div>
+  </section>
+</div>
+<div class="hd-foot-brand">Andres, Ernest, Fran, Jonathan, Marta · HandO · TFM MBA en Business Analytics (UPC) · diciembre de 2026</div>
+</div>
+<script>
+(function () {
+  const vid = document.getElementById('hd-video');
+  const chs = Array.from(document.querySelectorAll('.hd-chapter'));
+  chs.forEach((c) => c.addEventListener('click', () => { vid.currentTime = Number(c.dataset.t); vid.play().catch(() => {}); }));
+  vid.addEventListener('timeupdate', () => { let cur = null; chs.forEach((c) => { if (vid.currentTime >= Number(c.dataset.t) - 0.2) cur = c; }); chs.forEach((c) => c.setAttribute('aria-current', c === cur ? 'true' : 'false')); });
+})();
+</script>
+</body>
+</html>
