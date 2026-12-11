@@ -639,7 +639,7 @@ function sheet3(D){
     <div class="bottom">${STD_FOOT}</div></section>`;
 }
 
-document.getElementById('nav').innerHTML=P.map(D=>`<a href="#p${D.n}">${D.n} · ${D.nav}</a>`).join('');
+document.getElementById('nav').innerHTML='<a href="index.html" style="font-weight:700">← Inicio</a>'+P.map(D=>`<a href="#p${D.n}">${D.n} · ${D.nav}</a>`).join('');
 document.getElementById('app').innerHTML=P.map(D=>D.custom?sheet3(D):sheet(D)).join('');
 
 /* Línea de retorno (bucle "No") desde la caja roja hasta el último paso */
