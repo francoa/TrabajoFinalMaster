@@ -185,7 +185,9 @@ details.hd-foot p { font-size: var(--hd-font-size-caption); color: var(--color-f
 .hd-funnel .st { display: grid; grid-template-columns: minmax(170px, 1.2fr) 2fr; gap: 12px; align-items: center; }
 .hd-funnel .lb { font-size: 13px; line-height: 1.3; }
 .hd-funnel .lb span { display: block; font-size: 11.5px; color: var(--color-fg-muted); }
-.hd-funnel .bar { height: 30px; border-radius: 6px; background: var(--c0); color: #fff; display: flex; align-items: center; padding: 0 10px; font-weight: 700; font-family: var(--font-serif); font-size: 1.05rem; white-space: nowrap; min-width: 64px; }
+.hd-funnel .tr { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hd-funnel .bar { flex: none; height: 30px; border-radius: 3px; background: var(--c0); }
+.hd-funnel .vl { font-weight: 700; font-family: var(--font-serif); font-size: 1.05rem; white-space: nowrap; }
 .hd-kv { display: grid; grid-template-columns: 1fr auto; gap: 0; }
 .hd-kv > div { padding: 8px 0; border-bottom: 1px solid var(--color-border-line); font-size: 13.5px; }
 .hd-kv > div:nth-child(even) { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -826,8 +828,8 @@ dash.calc('enc_funciones', { inputs: ['encuesta'], title: 'Valoración media de 
     nota_precio: (p) => 'Cuota media por cliente, ponderada por el tamaño de los hoteles que se captan: ' + HD.eur(p.parametros.ingreso_hotel_mes) + ' al mes (' + HD.eur(12 * p.parametros.ingreso_hotel_mes) + ' al año). Un hotel de 101 habitaciones paga 1.010 € al mes y uno de 150, 1.500 €. Contrato mínimo de 12 meses.',
     mercado: (p) => {
       const m = p.mercado, base = n(m.hoteles_base), h60 = hitos(p).hoteles60;
-      const w = (v) => Math.min(100, Math.max(9, 100 * v / base)) + '%';
-      const st = (lb, sub, v, txt, extra) => { const d = el('div', 'st'); const l = el('div', 'lb', lb); l.appendChild(el('span', null, sub)); const b = el('div', 'bar', txt); b.style.width = w(v); if (extra) { b.style.background = 'var(--c1)'; b.style.color = '#1d2b26'; } d.append(l, b); return d; };
+      const w = (v) => 'calc((100% - 64px) * ' + Math.min(1, n(v) / base) + ')'; // 64px: hueco para el número, fuera de la barra
+      const st = (lb, sub, v, txt, extra) => { const d = el('div', 'st'); const l = el('div', 'lb', lb); l.appendChild(el('span', null, sub)); const t = el('div', 'tr'), b = el('div', 'bar'); b.style.width = w(v); if (extra) b.style.background = 'var(--c1)'; t.append(b, el('div', 'vl', txt)); d.append(l, t); return d; };
       return [
         st('Hoteles de ' + estr(p) + ' estrellas en ' + p.parametros.ambito, 'Idescat, 2025', base, HD.int(base)),
         st('De ' + p.parametros.hab_min + ' a ' + p.parametros.hab_max + ' habitaciones', HD.pct(100 * m.pct_tamano) + ' del total', m.hoteles_objetivo, HD.int(m.hoteles_objetivo)),
